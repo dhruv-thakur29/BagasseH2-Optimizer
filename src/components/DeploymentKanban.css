@@ -1,0 +1,331 @@
+.kanban-container {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-bottom: 2rem;
+}
+
+.kanban-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 1.5rem;
+}
+
+.kanban-title h2 {
+    font-size: 1.75rem;
+    color: var(--color-text-main);
+    margin-bottom: 0.25rem;
+}
+
+.kanban-title p {
+    color: var(--color-text-muted);
+}
+
+.primary-button {
+    background: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    color: white;
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+    background: var(--color-secondary);
+}
+
+/* Regulatory Reminders Panel */
+.reg-reminders-panel {
+    background: linear-gradient(to right, rgba(239, 71, 111, 0.05), rgba(255, 183, 3, 0.05));
+    border: 1px dashed var(--color-warning);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.reg-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.reg-panel-header h4 {
+    color: var(--color-text-main);
+    font-size: 1.1rem;
+}
+
+.text-warning {
+    color: var(--color-warning);
+}
+
+.text-success {
+    color: var(--color-success);
+}
+
+.reg-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.reg-item {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 3px solid var(--color-warning);
+}
+
+.reg-item strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--color-text-main);
+    margin-bottom: 0.25rem;
+}
+
+.reg-item span {
+    font-size: 0.75rem;
+    color: var(--color-secondary);
+    text-transform: uppercase;
+    background: rgba(2, 195, 154, 0.1);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+}
+
+.reg-item p {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-top: 0.5rem;
+    line-height: 1.4;
+}
+
+/* Kanban Board */
+.kanban-board {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    padding-bottom: 1.5rem;
+    min-height: 500px;
+}
+
+.kanban-board::-webkit-scrollbar {
+    height: 8px;
+}
+
+.kanban-board::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+}
+
+.kanban-board::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 10px;
+}
+
+.kanban-column {
+    min-width: 300px;
+    width: 300px;
+    background: rgba(21, 58, 42, 0.5);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.25rem 1rem;
+    border: 1px solid var(--color-border);
+}
+
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 0.25rem;
+}
+
+.column-title-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.column-header h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.count-badge {
+    background: var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 10px;
+}
+
+.status-icon.success {
+    color: var(--color-success);
+}
+
+.status-icon.progress {
+    color: var(--color-primary);
+}
+
+.status-icon.waiting {
+    color: var(--color-warning);
+}
+
+.status-icon.planned {
+    color: var(--color-text-muted);
+    opacity: 0.5;
+}
+
+.column-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.kanban-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+    cursor: grab;
+}
+
+.kanban-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.priority-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.priority-tag.critical {
+    background: rgba(239, 71, 111, 0.15);
+    color: #ef476f;
+}
+
+.priority-tag.high {
+    background: rgba(255, 183, 3, 0.15);
+    color: #ffb703;
+}
+
+.priority-tag.medium {
+    background: rgba(0, 168, 150, 0.15);
+    color: #00a896;
+}
+
+.priority-tag.low {
+    background: rgba(160, 196, 182, 0.1);
+    color: #a0c4b6;
+}
+
+.card-menu {
+    color: var(--color-text-muted);
+}
+
+.card-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-text-main);
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    background: rgba(0, 0, 0, 0.15);
+    padding: 0.5rem;
+    border-radius: 6px;
+}
+
+.card-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.card-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.chk-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+.chk-item.done {
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+.empty-chk {
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.25rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.assignee {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    color: var(--color-secondary);
+    background: rgba(2, 195, 154, 0.1);
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+}
+
+@media (max-width: 768px) {
+    .kanban-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+}

@@ -1,0 +1,237 @@
+.ai-report-container {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-bottom: 3rem;
+    margin: 0 auto;
+}
+
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 1.5rem;
+}
+
+.title-area {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.title-area h2 {
+    font-size: 1.75rem;
+    color: var(--color-text-main);
+    margin-bottom: 0.25rem;
+}
+
+.title-area p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+/* Loading State */
+.ai-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    background: var(--color-surface);
+    border: 1px dashed var(--color-primary);
+    border-radius: 12px;
+    text-align: center;
+    gap: 1.5rem;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(0, 168, 150, 0.2);
+    border-left-color: var(--color-secondary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.ai-loading p {
+    color: var(--color-text-main);
+    font-size: 1.1rem;
+}
+
+.mock-prompt {
+    background: var(--color-background);
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: left;
+    border: 1px solid var(--color-border);
+    width: 100%;
+    max-width: 600px;
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Report Content */
+.report-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.report-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.report-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    color: var(--color-text-main);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.exec-summary {
+    background: linear-gradient(135deg, var(--color-surface) 0%, rgba(2, 195, 154, 0.1) 100%);
+    border-color: var(--color-primary);
+}
+
+.exec-summary p {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--color-text-main);
+}
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.report-card ul {
+    list-style-type: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.report-card li {
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+
+.report-card li strong {
+    color: var(--color-text-main);
+}
+
+.rev-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem;
+    color: var(--color-text-muted);
+    align-items: center;
+}
+
+.rev-grid strong {
+    color: var(--color-text-main);
+    text-align: right;
+}
+
+.rev-grid .total {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-secondary);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.risk-card {
+    background: rgba(255, 183, 3, 0.05);
+    border-color: rgba(255, 183, 3, 0.3);
+}
+
+.risk-card h3 {
+    color: #FFB703;
+}
+
+.risk-card p {
+    color: var(--color-text-muted);
+    line-height: 1.6;
+}
+
+.next-step {
+    background: rgba(0, 168, 150, 0.05);
+}
+
+.next-step p {
+    color: var(--color-secondary);
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* Vendors List */
+.v-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.vendor-item {
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    padding: 1.25rem;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.vendor-item h4 {
+    color: var(--color-text-main);
+    font-size: 1.05rem;
+}
+
+.v-loc {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+}
+
+.vendor-item p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+    margin-top: 0.25rem;
+}
+
+.vendor-item a {
+    font-size: 0.85rem;
+    margin-top: auto;
+}
+
+@media (max-width: 768px) {
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+}
